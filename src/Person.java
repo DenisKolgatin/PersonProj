@@ -1,3 +1,5 @@
+import java.util.OptionalInt;
+
 public class Person {
     private final String name;
     private final String surname;
@@ -23,11 +25,11 @@ public class Person {
         return age != null;
     }
 
-    public int getAge() {
+    public OptionalInt getAge() {
         if (age == null) {
             throw new IllegalStateException("Возраст неизвестен");
         }
-        return age;
+        return OptionalInt.of(age);
     }
 
     public boolean hasAddress() {
