@@ -51,12 +51,10 @@ public class Person {
 
     public PersonBuilder newChildBuilder() {
         PersonBuilder builder = new PersonBuilder();
-        builder.setSurname(this.surname);
-        // ребенок пока "нового" возраста — 0?
-        builder.setAge(0);
-        // передаём адрес родителя
-        if (this.address != null) {
-            builder.setAddress(this.address);
+        builder.setSurname(this.surname);           // фамилия от родителя
+        // Возраст НЕ устанавливаем → остаётся null
+        if (this.hasAddress()) {                    // лучше через hasAddress()
+            builder.setAddress(this.getAddress());
         }
         return builder;
     }
@@ -78,6 +76,4 @@ public class Person {
         sb.append("}");
         return sb.toString();
     }
-
-    // equals, hashCode можно сгенерировать, если нужно
 }
