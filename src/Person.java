@@ -26,10 +26,7 @@ public class Person {
     }
 
     public OptionalInt getAge() {
-        if (age == null) {
-            throw new IllegalStateException("Возраст неизвестен");
-        }
-        return OptionalInt.of(age);
+        return age == null ? OptionalInt.empty() : OptionalInt.of(age);
     }
 
     public boolean hasAddress() {
